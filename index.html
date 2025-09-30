@@ -630,8 +630,8 @@
 
     function populateForm() {
       nameInput.value = settings.name;
-      focusInput.value = Math.round(settings.focusMinutes);
-      breakInput.value = Math.round(settings.breakMinutes);
+      focusInput.value = settings.focusMinutes;
+      breakInput.value = settings.breakMinutes;
       textColorInput.value = normalizeColorInput(settings.textColor, defaults.textColor);
       accentColorInput.value = normalizeColorInput(settings.accentColor, defaults.accentColor);
       progressColorInput.value = normalizeColorInput(settings.progressColor, defaults.progressColor);
@@ -709,13 +709,15 @@
       params.set('progressColor', settings.progressColor);
       params.set('background', settings.backgroundColor);
       params.set('font', settings.fontFamily);
+      const overlayParams = new URLSearchParams(params);
+      const historyParams = new URLSearchParams(params);
       if (settings.setupEnabled) {
-        params.set('setup', '1');
+        historyParams.set('setup', '1');
       }
       const origin = window.location.origin && window.location.origin !== 'null' ? window.location.origin : '';
-      const shareUrl = `${origin}${window.location.pathname}?${params.toString()}`;
+      const shareUrl = `${origin}${window.location.pathname}?${overlayParams.toString()}`;
       shareUrlInput.value = shareUrl;
-      window.history.replaceState(null, '', `?${params.toString()}`);
+      window.history.replaceState(null, '', `?${historyParams.toString()}`);
     }
 
     [nameInput, focusInput, breakInput, textColorInput, accentColorInput, progressColorInput, backgroundColorInput, customFontInput].forEach(input => {
